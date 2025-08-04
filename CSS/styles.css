@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #0f204e, #0f3460);
+    background-size: 200% 200%;
+    animation: dreamyBackground 15s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+@keyframes dreamyBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+/* Blaster Container */
+.blaster-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: relative;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+  .blaster-container {
+    height: 100vh; /* Reduce height for mobile */
+  }
+  #cannon {
+    width: 180px; /* Smaller cannon on mobile */
+    /* Adjust margin or transform as needed */
+    margin-top: 20px;
+  }
+}
+.cannon-stack {
+  cursor: pointer;
+  position: relative;
+  width: 300px; /* Set to your cannon's width */
+  height: 200px; /* Set to your cannon's height */
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+  animation: blasterPulse 3s ease-in-out infinite, blasterGlow 2s ease-in-out infinite alternate, blasterGradient 6s ease infinite;
+  filter: drop-shadow(0 0 10px rgba(238, 206, 27, 0.955));
+}
+#cannonBase{
+  position: absolute;
+  left:37.5px;
+  top: 20px;
+  width:78%;
+  height: auto;
+  pointer-events: none; /* So clicks go to the container */
+}
+#cannonTop {
+  position: absolute;
+  left: -40px;
+  top: -220px;
+  width: 130%;
+  height: 500px;
+  pointer-events: none; /* So clicks go to the container */
+}
+ @keyframes glowPulse {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(216, 5, 5, 0.864));
+      }
+      50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.7));
+
+        }
+        100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(119, 14, 231, 0.749));
+        }
+    }
