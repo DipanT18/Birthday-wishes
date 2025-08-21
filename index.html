@@ -1,78 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Wishes</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="CSS/styles.css">
-    
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Royal Birthday Surprise</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <!-- Birthday Wishes Content -->
-    <!--Blaster-->
-    <div class="blaster-container" id="blasterContainer">
-        <div class="cannon-stack">
-            <img src="Assets/Images/ChatGPT Image Aug 3, 2025, 03_29_48 PM.png" id="cannonBase" alt="Cannon Base">
-            <img src="Assets/Images/ChatGPT Image Aug 3, 2025, 03_34_52 PM.png" id="cannonTop" alt="Cannon Top">
-        </div>
-    </div>
-    <!--Blast Effect Container-->
-    <div class="blast-container" id="blastContainer">
-    </div>
-    <!--Birthday Poster Falls-->
-    <div class="poster-container" id="posterContainer">
-        <div class="Birthdayposter">
-            <div class="poster-text">🎉 You have another surprise! 🎉</div>
-        </div>
-        </div>
-    <!--Surprise Button-->
-    <button class="surprise-button" id="surpriseButton">✨ Get Your Surprise ✨</button>
-    <!--Royal Letter-->
-    <div class="letter-container" id="letterContainer">
-        <div class="royal-letter" id="royalletter">
-           <div class="letter-tie tie-left" id="tieLeft"></div>
-            <div class="letter-tie tie-right" id="tieRight"></div>
-        </div>
-        </div>
-    <!--Greeting Card-->
-    <div class="greeting-card" id="greetingCard">
-        <div class="birthday-name" id="birthdayName">Beautiful Person</div>
-        <div class="greeting-message">
-            🌟 Happy Birthday to someone incredibly special! 🌟
-            <br><br>
-            May your special day be filled with endless joy, laughter that echoes through the heavens, and moments that sparkle like the most precious gems. You bring light to everyone around you, and today we celebrate the amazing person you are!
-            <br><br>
-            Wishing you a year ahead filled with adventures, dreams coming true, and all the happiness your heart can hold! 💖✨
-        </div>
-        </div>
-        <button class="impressed-button" id="impressedButton">Are you impressed? 😊</button>
-        <div class="reply-section" id="replySection">
-            <button class="reply-button" id="replyButton">💌 Reply to Sender</button>
-            <button class="share-button" id="shareButton">📱 Share to Social Media</button>
-            <button class="close-button" id="closeButton">❌ Close</button>
-            <br>
-            <div class="social-media" id="socialMedia">
-               <div class="social-icon facebook" onclick="shareToSocial('facebook')">
-    <i class="fab fa-facebook-f"></i>
-</div>
-<div class="social-icon instagram" onclick="shareToSocial('instagram')">
-    <i class="fab fa-instagram"></i>
-</div>
-<div class="social-icon twitter" onclick="shareToSocial('twitter')">
-    <i class="fab fa-twitter"></i>
-</div>
-<div class="social-icon reddit" onclick="shareToSocial('reddit')">
-    <i class="fab fa-reddit"></i>
-</div>
-<div class="social-icon tiktok" onclick="shareToSocial('tiktok')">
-    <i class="fab fa-tiktok"></i>
-</div>
-<div class="social-icon threads" onclick="shareToSocial('threads')">
-    <i class="fab fa-threads"></i>
-</div> 
-            </div>
-        </div>
-        
+	<div id="background-glow"></div>
+	<canvas id="fxCanvas"></canvas>
+
+	<!-- Phase 1: Blaster -->
+	<div id="blaster" role="button" aria-label="Open the surprise">
+		<div class="blaster-core"></div>
+		<div class="blaster-ring"></div>
+		<div class="blaster-glow"></div>
+		<div class="hint">Tap to open</div>
+	</div>
+
+	<!-- Phase 2: Hanging Poster -->
+	<div id="poster-wrap" aria-hidden="true">
+		<div class="poster-cords">
+			<span></span><span></span>
+		</div>
+		<div class="poster-board">
+			<div class="poster-pin left"></div>
+			<div class="poster-pin right"></div>
+			<h2>You have another surprise!</h2>
+			<p>Click the button below to unveil a royal letter prepared just for you.</p>
+			<button id="open-letter" class="btn primary">Get your surprise</button>
+		</div>
+	</div>
+
+	<!-- Phase 3: Royal Letter -->
+	<div id="letter-overlay" aria-hidden="true">
+		<div class="letter-stage">
+			<div class="envelope">
+				<div class="envelope-cloth"></div>
+				<div class="gold-corner tl"></div>
+				<div class="gold-corner tr"></div>
+				<div class="gold-corner bl"></div>
+				<div class="gold-corner br"></div>
+				<div class="tie left" id="tie-left">
+					<div class="tie-rope"></div>
+					<div class="tie-medallion">⟨</div>
+				</div>
+				<div class="tie right" id="tie-right">
+					<div class="tie-rope"></div>
+					<div class="tie-medallion">⟩</div>
+				</div>
+				<div class="flap" id="envelope-flap"></div>
+			</div>
+			<div class="paper" id="buttery-paper">
+				<div class="paper-inner">
+					<div class="crown" aria-hidden="true">
+						<svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg">
+							<path d="M4 26 L10 10 L22 20 L32 6 L42 20 L54 10 L60 26 Z" fill="url(#gold)" stroke="#d6b85a" stroke-width="2"/>
+							<defs>
+								<linearGradient id="gold" x1="0" x2="1">
+									<stop offset="0%" stop-color="#fff4b0"/>
+									<stop offset="50%" stop-color="#f1cd5b"/>
+									<stop offset="100%" stop-color="#d6b85a"/>
+								</linearGradient>
+							</defs>
+						</svg>
+					</div>
+					<h1>
+						Happy Birthday,
+						<span id="birthday-name" class="glow-name">Dear Star</span>
+					</h1>
+					<p class="greet">
+						Wishing you a day as dazzling as your smile and a year overflowing with
+						adventures, joy, and love. May your dreams bloom brighter than roses,
+						and may every moment feel like stardust.
+					</p>
+					<p class="signature">With love,
+						<span id="wisher-name">Your Secret Admirer</span>
+						<span class="meta">(<span id="wisher-age">—</span>, <span id="wisher-relation">Well‑wisher</span>)</span>
+					</p>
+					<div class="actions">
+						<button id="impressed" class="btn accent">Are you impressed?</button>
+						<button id="reply" class="btn secondary" hidden>Reply</button>
+						<button id="share" class="btn ghost" hidden>Share to social media</button>
+					</div>
+					<div class="share-icons" id="share-icons" hidden>
+						<button class="share fb" title="Facebook">f</button>
+						<button class="share ig" title="Instagram">◎</button>
+						<button class="share tw" title="Twitter/X">𝕏</button>
+						<button class="share rd" title="Reddit">r</button>
+						<button class="share tt" title="TikTok">♪</button>
+						<button class="share th" title="Threads">@</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Personalization Panel -->
+	<button id="personalize-toggle" class="personalize-fab" title="Personalize">✦</button>
+	<div id="personalize-panel" aria-hidden="true">
+		<div class="panel-header">
+			<strong>Personalize</strong>
+			<button id="panel-close" class="icon-btn" aria-label="Close">✕</button>
+		</div>
+		<div class="panel-body">
+			<label>
+				<span>Birthday person's name</span>
+				<input id="input-birthday-name" type="text" placeholder="e.g., Aisha" />
+			</label>
+			<label>
+				<span>Your name</span>
+				<input id="input-wisher-name" type="text" placeholder="e.g., Raj" />
+			</label>
+			<label>
+				<span>Your age</span>
+				<input id="input-wisher-age" type="number" min="1" max="120" placeholder="e.g., 24" />
+			</label>
+			<label>
+				<span>Your relation</span>
+				<input id="input-wisher-relation" type="text" placeholder="e.g., Best Friend" />
+			</label>
+			<p class="hint-small">These appear inside the golden letter.</p>
+		</div>
+	</div>
+
+	<script src="./script.js"></script>
 </body>
 </html>
